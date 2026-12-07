@@ -1,0 +1,687 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عمالة الأطفال | مشروع التربية الإسلامية</title>
+
+<style>
+:root {
+  --green: #135b48;
+  --dark: #103c32;
+  --gold: #d5ae62;
+  --cream: #f7f5ef;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: var(--cream);
+  color: #243b35;
+  line-height: 1.9;
+}
+
+header {
+  background: var(--dark);
+  color: white;
+  padding: 15px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--gold);
+}
+
+header button, .back {
+  background: var(--gold);
+  color: #19372e;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.hero {
+  text-align: center;
+  padding: 90px 20px;
+  background: linear-gradient(135deg, #103c32, #23866a);
+  color: white;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 6vw, 58px);
+  margin: 10px 0;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: 15px auto;
+  font-size: 18px;
+}
+
+.gold { color: var(--gold); }
+
+.hero button {
+  padding: 14px 35px;
+  margin-top: 20px;
+  background: var(--gold);
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 55px 22px;
+}
+
+.section-title {
+  text-align: center;
+  color: var(--green);
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #64756e;
+  margin-bottom: 35px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px solid #e5e9e3;
+  box-shadow: 0 5px 20px #0000000b;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 12px 30px #00000018;
+}
+
+.card .number {
+  color: var(--gold);
+  font-size: 29px;
+  font-weight: bold;
+}
+
+.card h3 {
+  color: var(--green);
+  margin: 8px 0;
+}
+
+.card p {
+  color: #687871;
+  font-size: 14px;
+}
+
+.card span {
+  color: var(--green);
+  font-weight: bold;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.page-banner {
+  background: linear-gradient(135deg, #103c32, #206c56);
+  color: white;
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.page-banner h1 {
+  font-size: 36px;
+  margin: 8px 0;
+}
+
+.content {
+  background: white;
+  padding: 38px;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px #0000000b;
+}
+
+.content h2 {
+  color: var(--green);
+  border-right: 5px solid var(--gold);
+  padding-right: 14px;
+  margin-top: 32px;
+}
+
+.content p, .content li {
+  font-size: 17px;
+}
+
+.content li { margin-bottom: 12px; }
+
+.quote {
+  background: #edf5ef;
+  border-right: 5px solid var(--gold);
+  border-radius: 10px;
+  padding: 24px;
+  margin: 25px 0;
+  font-size: 19px;
+  color: var(--dark);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.stat {
+  background: #eaf4ed;
+  text-align: center;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.stat strong {
+  display: block;
+  color: var(--green);
+  font-size: 30px;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 30px;
+}
+
+footer {
+  background: var(--dark);
+  color: #e2e9e4;
+  text-align: center;
+  padding: 25px;
+}
+
+a { color: #176e56; }
+footer a { color: var(--gold); }
+
+@media(max-width: 600px) {
+  header { padding: 12px 18px; }
+  .logo { font-size: 16px; }
+  .content { padding: 22px; }
+  .hero { padding: 65px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">☪ التربية الإسلامية</div>
+  <button onclick="showPage('home')">الصفحة الرئيسية</button>
+</header>
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+
+  <div class="hero">
+    <p class="gold">بسم الله الرحمن الرحيم</p>
+    <p>مشروع الصف العاشر | قسم التربية الدينية</p>
+    <h1>عمالة <span class="gold">الأطفال</span></h1>
+    <p>
+      نحو عالم يحمي حقوق الأطفال ويمنحهم فرصة
+      للتعليم والأمان والحياة الكريمة في ضوء تعاليم الإسلام.
+    </p>
+    <button onclick="document.getElementById('topics').scrollIntoView({behavior:'smooth'})">
+      استكشف المشروع ↓
+    </button>
+  </div>
+
+  <div class="container" id="topics">
+    <h2 class="section-title">أقسام المشروع</h2>
+    <p class="subtitle">
+      اضغط على أي قسم للانتقال إلى صفحة خاصة به
+    </p>
+    <div class="grid" id="cards"></div>
+  </div>
+
+</section>
+
+<!-- INDIVIDUAL PAGE -->
+<section id="detail" class="page">
+  <div class="page-banner">
+    <p class="gold">مشروع التربية الإسلامية</p>
+    <h1 id="pageTitle"></h1>
+    <p>عمالة الأطفال وحقوق الطفل</p>
+  </div>
+
+  <div class="container">
+    <article class="content" id="pageContent"></article>
+    <button class="back" onclick="showPage('home')">
+      → العودة إلى الصفحة الرئيسية
+    </button>
+  </div>
+</section>
+
+<footer>
+  <p>مشروع التربية الإسلامية | الصف العاشر</p>
+  <p>حماية الأطفال مسؤولية الجميع</p>
+</footer>
+
+<script>
+const topics = [
+{
+title: "ما هي عمالة الأطفال؟",
+description: "التعريف بالمشكلة وفهم معناها.",
+content: `
+<h2>تعريف عمالة الأطفال</h2>
+<p>
+عمالة الأطفال هي الأعمال التي تحرم الطفل من طفولته
+وتؤثر سلباً على تعليمه وصحته ونموه الجسدي والنفسي.
+</p>
+<p>
+ليس كل عمل يقوم به الطفل يُعد عمالة ضارة؛
+فالمساعدة البسيطة والآمنة التي لا تعطل الدراسة
+تختلف عن العمل الخطير أو الاستغلالي.
+</p>
+<h2>أمثلة على عمالة الأطفال</h2>
+<ul>
+<li>العمل لساعات طويلة في المصانع والورش.</li>
+<li>العمل في الزراعة باستخدام أدوات خطيرة.</li>
+<li>العمل في الشوارع بدلاً من الذهاب إلى المدرسة.</li>
+<li>حمل أوزان ثقيلة تفوق قدرة الطفل.</li>
+</ul>
+`
+},
+{
+title: "أسباب عمالة الأطفال",
+description: "العوامل الاقتصادية والاجتماعية.",
+content: `
+<h2>الأسباب الرئيسية</h2>
+<ul>
+<li><b>الفقر:</b> بعض الأسر تعتمد على دخل أطفالها لتلبية الاحتياجات الأساسية.</li>
+<li><b>قلة فرص التعليم:</b> صعوبة الوصول إلى المدارس أو تحمل تكاليف الدراسة.</li>
+<li><b>الحروب والنزاعات:</b> تؤدي إلى فقدان الاستقرار ومصادر الدخل.</li>
+<li><b>ضعف تطبيق القوانين:</b> يسمح لبعض أصحاب العمل باستغلال الأطفال.</li>
+<li><b>قلة الوعي:</b> عدم إدراك بعض الأسر لأضرار العمل المبكر.</li>
+</ul>
+<h2>العلاقة بين الفقر وعمالة الأطفال</h2>
+<p>
+قد تدفع الظروف الاقتصادية الصعبة الأطفال إلى العمل،
+لكن ترك التعليم يمكن أن يقلل فرصهم المستقبلية
+ويؤدي إلى استمرار الفقر عبر الأجيال.
+</p>
+`
+},
+{
+title: "أخطار عمالة الأطفال",
+description: "الأضرار على الفرد والمجتمع والعالم.",
+content: `
+<h2>الأضرار على الطفل</h2>
+<ul>
+<li>التعرض للإصابات والأمراض المهنية.</li>
+<li>الإرهاق الجسدي والضغط النفسي.</li>
+<li>الحرمان من التعليم واللعب.</li>
+<li>التعرض للاستغلال وسوء المعاملة.</li>
+</ul>
+<h2>الأضرار على المجتمع</h2>
+<p>
+تساهم عمالة الأطفال في زيادة التسرب المدرسي،
+وضعف المهارات المستقبلية، واستمرار الفقر وعدم المساواة.
+</p>
+<h2>الأضرار على العالم</h2>
+<p>
+تؤثر هذه المشكلة في التنمية الاقتصادية والاجتماعية،
+وتعيق تحقيق أهداف التنمية المستدامة وحقوق الإنسان.
+</p>
+`
+},
+{
+title: "إحصائيات وأرقام",
+description: "بيانات عالمية عن عمالة الأطفال.",
+content: `
+<h2>إحصائيات عالمية</h2>
+<p>
+بحسب تقديرات منظمة العمل الدولية واليونيسف لعام 2024،
+المنشورة في عام 2025:
+</p>
+<div class="stat-grid">
+<div class="stat"><strong>138 مليون</strong> طفل في عمالة الأطفال</div>
+<div class="stat"><strong>54 مليون</strong> طفل في أعمال خطرة</div>
+<div class="stat"><strong>61%</strong> تقريباً يعملون في الزراعة</div>
+</div>
+<p>
+تمثل هذه الأرقام تقديرات عالمية، ولا تعني أن جميع
+الأطفال يعملون في الظروف نفسها.
+</p>
+<h2>ماذا تعني هذه الأرقام؟</h2>
+<p>
+رغم التقدم في خفض عمالة الأطفال، لا تزال المشكلة
+تؤثر على ملايين الأطفال، مما يتطلب تعاون الحكومات
+والمؤسسات والمجتمعات.
+</p>
+<p>
+المصدر: منظمة العمل الدولية واليونيسف،
+تقرير تقديرات عمالة الأطفال العالمية لعام 2024.
+</p>
+`
+},
+{
+title: "حلول عمالة الأطفال",
+description: "طرق واقعية لمواجهة المشكلة.",
+content: `
+<h2>كيف نحل المشكلة؟</h2>
+<ol>
+<li>توفير تعليم مجاني وجيد لجميع الأطفال.</li>
+<li>تقديم المساعدات المالية للأسر المحتاجة.</li>
+<li>تطبيق قوانين حماية الطفل ومراقبة أماكن العمل.</li>
+<li>نشر الوعي حول حقوق الأطفال.</li>
+<li>توفير فرص عمل لائقة للبالغين.</li>
+<li>دعم الأطفال المتضررين لإكمال تعليمهم.</li>
+</ol>
+<h2>دور المدرسة</h2>
+<p>
+تستطيع المدارس تنظيم حملات توعوية،
+ومساعدة الطلاب المعرضين للتسرب،
+وتشجيع المجتمع على حماية حق الطفل في التعليم.
+</p>
+`
+},
+{
+title: "رأي الإسلام في عمالة الأطفال",
+description: "العدل والرحمة وحماية الضعفاء.",
+content: `
+<h2>موقف الإسلام</h2>
+<p>
+يؤكد الإسلام على الرحمة والعدل وحفظ كرامة الإنسان،
+ويحث على رعاية الصغار وعدم ظلمهم أو استغلالهم.
+</p>
+<div class="quote">
+قال الله تعالى:
+﴿إِنَّ اللَّهَ يَأْمُرُ بِالْعَدْلِ وَالْإِحْسَانِ﴾
+<br>
+سورة النحل، الآية 90.
+</div>
+<p>
+ومن هذه المبادئ نفهم أن تشغيل الأطفال في ظروف
+تضر بصحتهم أو تمنعهم من التعلم أو تعرضهم للظلم
+يتعارض مع قيم العدل والرحمة.
+</p>
+<h2>حقوق الطفل في الإسلام</h2>
+<ul>
+<li>حق الرعاية والحماية.</li>
+<li>حق المعاملة الكريمة.</li>
+<li>حق التربية والتعلم.</li>
+<li>حق الحماية من الظلم والضرر.</li>
+</ul>
+`
+},
+{
+title: "آيات قرآنية وأحاديث",
+description: "أدلة شرعية مع التفسير.",
+content: `
+<h2>آيات قرآنية</h2>
+<div class="quote">
+﴿وَلَقَدْ كَرَّمْنَا بَنِي آدَمَ﴾
+<br>سورة الإسراء، الآية 70.
+</div>
+<p>
+تؤكد الآية تكريم الإنسان، ومن ذلك احترام
+كرامة الأطفال وعدم استغلالهم.
+</p>
+<div class="quote">
+﴿وَلَا تَبْخَسُوا النَّاسَ أَشْيَاءَهُمْ﴾
+<br>سورة الأعراف، الآية 85.
+</div>
+<p>
+تنهى الآية عن انتقاص حقوق الآخرين،
+ويمكن الاستفادة منها في التأكيد على
+العدل وعدم استغلال العمال، بمن فيهم الأطفال.
+</p>
+<h2>أحاديث نبوية</h2>
+<div class="quote">
+قال رسول الله ﷺ:
+«مَنْ لَا يَرْحَمْ لَا يُرْحَمْ»
+<br>رواه البخاري ومسلم.
+</div>
+<p>
+يدعو الحديث إلى الرحمة، وخاصة تجاه الأطفال
+والأشخاص الذين يحتاجون إلى الرعاية.
+</p>
+<div class="quote">
+قال رسول الله ﷺ:
+«لَا ضَرَرَ وَلَا ضِرَارَ»
+<br>حديث رواه ابن ماجه وغيره.
+</div>
+<p>
+يقرر الحديث مبدأ منع الضرر،
+وهو مبدأ مهم في حماية الأطفال من الأعمال الخطرة.
+</p>
+`
+},
+{
+title: "شخصيات مهمة",
+description: "شخصيات ساهمت في حماية الأطفال.",
+content: `
+<h2>النبي محمد ﷺ</h2>
+<p>
+قدم النبي محمد ﷺ نموذجاً في الرحمة بالصغار،
+والرفق بهم، وحفظ كرامة الإنسان.
+</p>
+<h2>إيغلانتين جيب</h2>
+<p>
+أسست منظمة إنقاذ الطفولة عام 1919،
+وساهمت في تطوير المبادئ المبكرة لحقوق الطفل.
+</p>
+<h2>كيلاش ساتيارثي</h2>
+<p>
+ناشط هندي في مجال حقوق الأطفال،
+حصل على جائزة نوبل للسلام عام 2014
+لجهوده في مكافحة استغلال الأطفال.
+</p>
+<h2>منظمات مهمة</h2>
+<ul>
+<li>منظمة الأمم المتحدة للطفولة (اليونيسف).</li>
+<li>منظمة العمل الدولية.</li>
+<li>منظمة إنقاذ الطفولة.</li>
+</ul>
+`
+},
+{
+title: "كيف عالج الإسلام المشكلة؟",
+description: "المبادئ الإسلامية للوقاية والحماية.",
+content: `
+<h2>المبادئ الإسلامية</h2>
+<p>
+لم يتناول التراث الإسلامي مصطلح عمالة الأطفال
+بمفهومه القانوني الحديث، لكن الإسلام وضع مبادئ
+يمكن تطبيقها لحماية الأطفال من الاستغلال.
+</p>
+<ol>
+<li><b>العدل:</b> منع الظلم واستغلال الضعفاء.</li>
+<li><b>الرحمة:</b> رعاية الصغار وحمايتهم.</li>
+<li><b>التكافل:</b> مساعدة الأسر الفقيرة بالزكاة والصدقات.</li>
+<li><b>حفظ النفس:</b> تجنب الأعمال التي تعرض الطفل للخطر.</li>
+<li><b>طلب العلم:</b> تشجيع التعليم والتربية.</li>
+</ol>
+<h2>الزكاة والتكافل الاجتماعي</h2>
+<p>
+تساعد الزكاة والصدقات على تخفيف حاجة الأسر،
+مما قد يقلل الضغوط الاقتصادية التي تدفع
+الأطفال إلى العمل بدلاً من الدراسة.
+</p>
+`
+},
+{
+title: "نشر الوعي والتواصل",
+description: "كيف نصل إلى الجمهور؟",
+content: `
+<h2>الفئة المستهدفة</h2>
+<p>
+الطلاب والمعلمون وأولياء الأمور وأفراد المجتمع.
+</p>
+<h2>طرق نشر المشروع</h2>
+<ul>
+<li>مشاركة رابط الموقع مع طلاب المدرسة.</li>
+<li>إنشاء ملصقات تحتوي على رمز QR للموقع.</li>
+<li>تقديم عرض قصير في حصة التربية الإسلامية.</li>
+<li>نشر معلومات موثوقة في وسائل التواصل الاجتماعي.</li>
+<li>تنظيم نشاط توعوي في المدرسة.</li>
+</ul>
+<h2>رسالتنا</h2>
+<div class="quote">
+مكان الطفل الطبيعي في بيئة آمنة يتعلم فيها
+وينمو ويحقق أحلامه، لا في عمل يستغل طفولته.
+</div>
+`
+},
+{
+title: "المصادر والمراجع",
+description: "مصادر موثوقة للمعلومات.",
+content: `
+<h2>مصادر المعلومات</h2>
+<ul>
+<li>
+<a href="https://www.ilo.org/" target="_blank" rel="noopener">
+منظمة العمل الدولية ILO
+</a>
+— تقارير عمالة الأطفال العالمية.
+</li>
+<li>
+<a href="https://www.unicef.org/" target="_blank" rel="noopener">
+اليونيسف UNICEF
+</a>
+— حقوق الطفل وعمالة الأطفال.
+</li>
+<li>
+<a href="https://www.un.org/sustainabledevelopment/" target="_blank" rel="noopener">
+الأمم المتحدة
+</a>
+— أهداف التنمية المستدامة، الهدف 8.7.
+</li>
+<li>
+<a href="https://www.savethechildren.net/" target="_blank" rel="noopener">
+منظمة إنقاذ الطفولة
+</a>
+— حماية الأطفال.
+</li>
+<li>
+القرآن الكريم: سورة النحل (90)،
+وسورة الإسراء (70)، وسورة الأعراف (85).
+</li>
+<li>
+صحيح البخاري وصحيح مسلم، حديث
+«من لا يرحم لا يرحم».
+</li>
+</ul>
+<h2>أهمية التوثيق</h2>
+<p>
+يساعد توثيق المعلومات على زيادة مصداقية المشروع،
+ويسمح للزوار بالرجوع إلى المصادر الأصلية
+والتحقق من المعلومات.
+</p>
+`
+},
+{
+title: "التصميم واختبار المعلومات",
+description: "تصميم الموقع وتجربة المستخدم.",
+content: `
+<h2>فكرة التصميم</h2>
+<p>
+استخدم الموقع اللون الأخضر الذي يناسب
+الطابع الإسلامي، واللون الذهبي لإبراز العناوين،
+والخلفية البيضاء لتسهيل القراءة.
+</p>
+<h2>خصائص الموقع</h2>
+<ul>
+<li>صفحة رئيسية تعرض جميع الأقسام.</li>
+<li>صفحة مستقلة في العرض لكل موضوع.</li>
+<li>أزرار للتنقل والعودة إلى الصفحة الرئيسية.</li>
+<li>تصميم متجاوب مع الهاتف والحاسوب.</li>
+<li>نصوص عربية مرتبة من اليمين إلى اليسار.</li>
+</ul>
+<h2>اختبر معلوماتك</h2>
+<p id="question">هل جميع الأعمال البسيطة التي يقوم بها الأطفال تعتبر عمالة ضارة؟</p>
+<button class="back" onclick="checkAnswer(false)">لا</button>
+<button class="back" onclick="checkAnswer(true)">نعم</button>
+<p id="quizResult"></p>
+`
+}
+];
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function openTopic(index) {
+  const topic = topics[index];
+  document.getElementById("pageTitle").textContent = topic.title;
+  document.getElementById("pageContent").innerHTML = topic.content;
+  showPage("detail");
+}
+
+function checkAnswer(answer) {
+  const result = document.getElementById("quizResult");
+  if (!answer) {
+    result.textContent = "إجابة صحيحة! الأعمال الآمنة والبسيطة لا تُعد بالضرورة عمالة أطفال ضارة.";
+    result.style.color = "green";
+  } else {
+    result.textContent = "حاول مرة أخرى. ليست كل مساعدة بسيطة يقوم بها الطفل عملاً ضاراً.";
+    result.style.color = "#b44b31";
+  }
+}
+
+const cards = document.getElementById("cards");
+
+topics.forEach((topic, index) => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.tabIndex = 0;
+  card.setAttribute("role", "button");
+
+  card.innerHTML = `
+    <div class="number">${String(index + 1).padStart(2, "0")}</div>
+    <h3>${topic.title}</h3>
+    <p>${topic.description}</p>
+    <span>اقرأ المزيد ←</span>
+  `;
+
+  card.onclick = () => openTopic(index);
+  card.onkeydown = (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openTopic(index);
+    }
+  };
+
+  cards.appendChild(card);
+});
+</script>
+
+</body>
+</html>
